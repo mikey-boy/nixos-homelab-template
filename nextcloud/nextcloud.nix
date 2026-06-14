@@ -3,7 +3,9 @@
 {
   services.nextcloud = {
     enable = true;
-    hostName = "nextcloud.mikes-homelab.com";
+    # We will later change this to something like:
+    #hostName = "nextcloud.mikes-homelab.com";
+    hostName = "nextcloud.local";
 
     # Need to manually increment with every major upgrade
     package = pkgs.nextcloud32;
