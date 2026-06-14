@@ -1,0 +1,24 @@
+services:
+  dns-server:
+    container_name: technitium
+    hostname: technitium
+    image: technitium/dns-server:latest
+    # For DHCP deployments, use "host" network mode and remove all the port mappings, including the ports array by commenting them
+    # network_mode: "host"
+    ports:
+      - "5380:5380/tcp" #DNS web console (HTTP)
+      - "53:53/tcp" #DNS service
+      - "53:53/udp" #DNS service
+    environment:
+      - DNS_SERVER_DOMAIN=technitium.local #The primary domain name used by this DNS Server to identify itself.
+      - DNS_SERVER_LOG_FOLDER_PATH=/var/log/technitium/dns #The folder path on the server where the log files should be saved.
+    volumes:
+      - config:/etc/dns
+      - logs:/var/log/technitium/dns
+    restart: unless-stopped
+    sysctls:
+      - net.ipv4.ip_local_port_range=1024 65000
+
+volumes:
+  config:
+  logs:

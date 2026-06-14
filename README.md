@@ -1,0 +1,1 @@
+A template for using NixOS in a homelab. Details described in [this article](https://mikey-boy.github.io/posts/nixos-homelab-template)
